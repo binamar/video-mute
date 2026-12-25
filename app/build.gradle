@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.binamar.videomute'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.binamar.videomute'
+    minSdk 29
+    targetSdk 34
+    versionCode System.getenv('GITHUB_RUN_NUMBER')?.toInteger() ?: 1
+    versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: 0}"
+  }
+}

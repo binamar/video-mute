@@ -1,0 +1,24 @@
+name: Build and release APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle :app:assembleDebug --no-daemon
+      - run: cp app/build/outputs/apk/debug/app-debug.apk video-mute.apk
+      - run: gh release create "v1.0.$GITHUB_RUN_NUMBER" video-mute.apk --title "Video Mute 1.0.$GITHUB_RUN_NUMBER" --notes "نسخة APK للتجربة" --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
